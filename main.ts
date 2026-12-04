@@ -3,7 +3,7 @@
 // Strategy (see STRATEGY.md): per asset (ETH, SOL, RAY quoted in BTC) follow the EMA8/EMA32
 // trend on log closes. Buy 30% of total holdings when the fast EMA sits clearly above the slow
 // EMA and price is above the fast EMA; exit 100% on trend flip, a 3% stop below entry, or a
-// 3% trailing stop from the peak since entry. An own-ledger simulation tracks BTC balance,
+// 4% trailing stop from the peak since entry. An own-ledger simulation tracks BTC balance,
 // positions and equity exactly the way the replay does (fills at the next candle's open, 0.3%
 // fee); when equity falls 5% below its peak, all positions are closed and new buys pause for
 // 24 steps. No randomness, no clock, no network: every decision is a pure function of the
@@ -142,8 +142,10 @@ function decide(line: string): object {
   // 4. Sell logic (holding).
   if (s.pos > 0n && s.pending === null) {
     const entry = s.entryClose;
-    const stopHit = entry !== null && closeB < (entry * 975n) / 1000n;
-    const trailHit = s.peakClose !== null && closeB < (s.peakClose * 97n) / 100n;
+    const stopNum = 1000n - BigInt(Math.round(STOP_PCT * 1000));
+    const stopHit = entry !== null && closeB < (entry * stopNum) / 1000n;
+    const trailNum = 100n - BigInt(Math.round(TRAIL_PCT * 100));
+    const trailHit = s.peakClose !== null && closeB < (s.peakClose * trailNum) / 100n;
     const flipHit = trend < SELL_TREND;
     if (stopHit || trailHit || flipHit || guardTripped) {
       s.pending = { side: 'sell', t: tNum, spend: e, pct: 100 };
