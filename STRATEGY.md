@@ -10,7 +10,7 @@ for itself in fewer fees or a shallower drawdown.
 - Trend: EMA(8) vs EMA(32) on log closes (~2h vs ~8h). A trend is "up" only when the
   fast EMA clears the slow EMA by more than 0.4% **and** the latest close is above the
   fast EMA. That 0.4% bar is the whole edge against whipsaw: on the practice window it
-  cut the trade count from 25 to 9 and lifted the practice score from 0.995 to 1.035 BTC.
+  cut the trade count from 25 to 7 and lifted the practice score from 0.995 to 1.037 BTC.
 - Entry: buy 30% of total holdings (one position per asset, max ~90% invested). Size is
   capped by the BTC balance actually on hand, and a buy smaller than the 20% minimum
   trade size is skipped.
@@ -33,7 +33,7 @@ the candles seen so far, so two runs produce identical action logs. It never tra
 itself (quoted in BTC, BTC is always 1) and never uses high/low/volume beyond the close.
 
 ## Practice-window result (grade-local, --driver process)
-- Score **1.0345 BTC** (final 1.0532 BTC, worst drawdown 1.78%, 9 trades, 0.0110 BTC fees)
+- Score **1.0374 BTC** (final 1.0562 BTC, worst drawdown 1.78%, 7 trades, 0.0092 BTC fees)
 - House momentum baseline on the same window: 0.6209 BTC (440 trades, 0.232 BTC fees)
 - Hold (no trades) would score 1.0000 BTC but takes no prize; this bot beats hold by
   trading only confirmed trends.
